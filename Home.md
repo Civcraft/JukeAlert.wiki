@@ -5,6 +5,7 @@
   * [Checking Snitches](#checking-snitches)
 * [Type of Snitches](#type-of-snitches)
 * [Cull Time](#cull-time)
+* [Lever Triggering](#lever-triggering)
 * [Citadel Ranks and JukeAlert](#citadel-ranks-and-jukealert)
 * [List of Commands](#list-of-commands)
 
@@ -44,6 +45,19 @@ Snitches stop being active if a moderator or owner does not walk within the radi
 
 Type `/jalist [page-number]` to see which snitches are close to being culled. This command requires moderator or owner rank in the citadel group. The list is sorted by lowest to highest cull time. This allows you to easily check which snitches need to be updated.
 
+# Lever Triggering
+
+Jukebox Snitches can have additional functionality added to them such that they can cause nearby levers to trigger.  This is not default snitch behavior and the owner or moderator of a snitch can opt-in a snitch by using the command `/jaToggleLevers 1` and can opt it out (later) by using the command `/jaToggleLevers 0` when in nearby proximty to their snitch.  Once a snitch has been opted into lever triggering, levers that are on the blocks adjacent to the jukebox sides will be triggered by people not on the snitch group as follows:
+
+|Direction |Trigger                                          |
+|----------|-------------------------------------------------|
+|North     |Player enters snitch radius or logs into snitch  |
+|South     |Player opens chest within snitch radius          |
+|East      |Player places block within snitch radius         |
+|West      |Player breaks block within snitch radius         |
+
+When these events trigger, the associated lever will enable briefly and disable shortly thereafter.  This is approximately 750ms but will vary directly depending on the amount of server lag.  Levers that are already enabled due to user action will not flicker as a result of a juke alert lever toggle event, but said lever will disable in the same approximate 750ms.
+
 # Citadel Ranks and JukeAlert
 
 As mentioned in the [citadel rank section](https://github.com/drjawa/Introduction-to-Civcraft/wiki/Citadel:-A-Guide-to-Protecting-Your-Legos#group-ranks), different ranks on a group have different powers when it comes to a JukeAlert.
@@ -71,5 +85,6 @@ Owner can create snitches, add moderators
 |Add/remove group to/from ignore list until server restart                 |/jamute [group-name]         |
 |Add/remove all groups to/from ignore until server restart                 |/jamute [*]                  |
 |Clear snitch logs in the snitch                                           |/jaclear                     |
+|Opt in or opt out a snitch from the lever triggering functionality        |/jaToggleLevers 1 or 0       |
 
 <> = mandatory [] = optional 
