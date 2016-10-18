@@ -27,7 +27,19 @@ Access to a snitch can be controlled with [Citadel groups](https://github.com/dr
 
 ## Checking Snitches
 
-Walk within the radius of the snitch you are in the group for and type `/jainfo`. This will load the snitch logs for the first page. You can check other pages by typing `/jainfo page-number`. Only jukebox snitches save logs and as such using `/jainfo` only loads logs for jukebox snitches.
+Jukebox snitches keep a log of activity near them. If you're a member of the group that the snitch is reinforced to, you can check the log by walking within the radius of the snitch typing `/jainfo`. This will show the first page of snitch logs, (with the newest entries at the top). If you want to view older entries, censor locations, or filter the entries, /jainfo has optional parameters:
+
+`/jainfo [<page number> or 'next'] [censor] [action=<action type>] [player=<username>]`
+
+* `<page number> or next` - these let you view older entries. You can either specify a specific page number (e.g. `/jainfo 3` to view page 3) or use the keyword next (i.e. `/jainfo next` to view the next page).
+
+* `censor` - censor coordinates in the logs. For example, if an uncensored line is `Player32  Block Break  54 [31, 3, 37]`, using `/jainfo censor` will display it as `Player32  Block Break  54 [*** *** ***]`. This is useful for posting evidence of crimes on forums.
+
+* `action=<action type>` - filter by action type. For example, `/jainfo action=kill` will only show entries where a player or animal has been killed. Note that action types with a space in them will need to be wrapped in double quotes, (e.g. `/jainfo action="block break"`).
+
+* `player=<username>` - filter by player name. For example, `/jainfo player=Raider337` will only return log entries for Raider337. Note that this is case insensitive and will also display partial matches, so you don't have to type out the full username, (e.g. `/jainfo player=raider` will return all entries for Raider337 as well as any other player with 'raider' in their name).
+
+These parameters can be used in any order.
 
 # Type of Snitches
 
