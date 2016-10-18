@@ -39,7 +39,7 @@ Jukebox snitches keep a log of activity near them. If you're a member of the gro
 
 * `player=<username>` - filter by player name. For example, `/jainfo player=Raider337` will only return log entries for Raider337. Note that this is case insensitive and will also display partial matches, so you don't have to type out the full username, (e.g. `/jainfo player=raider` will return all entries for Raider337 as well as any other player with 'raider' in their name).
 
-These parameters can be used in any order.
+These parameters can be used together and in any order.
 
 # Type of Snitches
 
